@@ -117,9 +117,34 @@ const upsRate = upsRatingProvider.ratePackage(somePackageDetails); // this one w
 const fedExRate = fedExRatingProvider.ratePackage(somePackageDetails); // this one will work just fine
 ```
 
-There will be trade-offs with each approach:
+### There will be trade-offs with each approach:
 
 - Approach 1: simple, but lies to the type system
 - Approach 2: type honest, but the caller now needs to know upfront which capability they want, which pushes complexity to the factory/registry layer
 
 Approach 2 is more type-safe and extensible, but it requires the caller to know which features they need upfront. This can be mitigated by using a factory or registry pattern to abstract away the instantiation of the providers.
+
+## I chose Approach 2 because it is more type-safe and extensible, and I am willing to push the complexity to the factory/registry layer to achieve that.
+
+A thought just struck my mind, "how will this service be used?", how will this interact with THE ACTUAL USER, not the developer. Which is mostly like a scenerio like "Here are 5 different providers, and here are their rates, which one do you want to use?", this is a really important question I'd say, I should've probably asked `YOU` but I took my best guess at it. So now I have to design the system in a way that it can accommodate this kind of interaction.
+Few ways to do that:
+
+1. We can have separate provider instances for each feature:
+
+```ts
+const upsRatingProvider = new UPSRatingProvider();
+const fedExRatingProvider = new FedExRatingProvider();
+
+const upsRate = upsRatingProvider.ratePackage(somePackageDetails);
+const fedExRate = fedExRatingProvider.ratePackage(somePackageDetails);
+```
+
+2. Or try a registry like pattern
+
+```ts
+const rates = registry.provider("ups").get("rating", somePackageDetails);
+```
+
+Now the second approach is more flexible and allows for better separation of concerns, but it also adds complexity to the implementation. The first approach is simpler, but it requires the caller to manage multiple provider instances. It's better for more manual control and less dynamic use cases, significantly improving DX.
+
+Whereas, the second approach is better for more dynamic use cases where the features needed might not be known upfront, but it requires a more complex implementation and can lead to runtime errors if not used carefully.
