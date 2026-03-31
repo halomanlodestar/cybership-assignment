@@ -1,11 +1,11 @@
 /** @format */
 
-import type { RateRequest, RateQuote } from "../types/domain";
+import type { RateRequest, RateQuote } from "../../types/domain";
 import type {
   UPSRateRequest,
   UPSRateResponse,
   UPSRatedShipment,
-} from "../types/providers/ups.types";
+} from "../../types/providers/ups.types";
 
 export function toUPSRateRequest(request: RateRequest): UPSRateRequest {
   const {

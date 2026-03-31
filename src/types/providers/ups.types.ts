@@ -9,11 +9,6 @@ const UPSMonetaryValueSchema = z.object({
   MonetaryValue: z.string(),
 });
 
-const UPSUnitOfMeasurementSchema = z.object({
-  Code: z.string(),
-  Description: z.string(),
-});
-
 /**
  * UPS address. AddressLine accepts up to 3 lines, each 1–35 chars.
  * CountryCode and StateProvinceCode must be exactly 2 chars (ISO codes).
