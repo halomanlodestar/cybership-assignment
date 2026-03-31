@@ -5,9 +5,11 @@ import type { LabelCapable } from "../capabilites/label";
 import type { TrackingCapable } from "../capabilites/tracking";
 import type { RateRequest, RateQuote } from "../types/domain";
 
-// ─── Capability type map ──────────────────────────────────────────────────────
-
 /**
+ * THIS IS AN EXPERIMENTAL FILE FOR PROTOTYPING THE REGISTRY PATTERN.
+ * THERE ARE NO TESTS WRITTEN TO IT. THIS IS JUST A REPRESENTATION OF HOW THE REGISTRY MIGHT WORK IN PRACTICE.
+ * WHAT COULD HAVE BEEN DONE
+ *
  * Single source of truth that maps capability name strings to their interfaces.
  * Adding a new capability (e.g. "addressValidation") means adding one entry here
  * — everything else (ProviderHandle, type inference) picks it up automatically.
@@ -32,8 +34,6 @@ type ProviderCapabilityKeys<T> = {
   [K in keyof CapabilityMap]: T extends CapabilityMap[K] ? K : never;
 }[keyof CapabilityMap];
 
-// ─── ProviderHandle ───────────────────────────────────────────────────────────
-
 /**
  * Thin wrapper returned by `registry.provider(key)`.
  * The generic parameter carries the provider's concrete type so that `.get()`
@@ -47,14 +47,12 @@ export class ProviderHandle<TProvider> {
   constructor(private readonly instance: TProvider) {}
 
   get<K extends ProviderCapabilityKeys<TProvider>>(
-    capability: K,
+    _capability: K,
   ): CapabilityMap[K] {
     // Safe cast: the type constraint guarantees TProvider implements CapabilityMap[K]
     return this.instance as unknown as CapabilityMap[K];
   }
 }
-
-// ─── ShippingRegistry ─────────────────────────────────────────────────────────
 
 /**
  * Central registry for shipping providers.
@@ -162,8 +160,6 @@ export class ShippingRegistry<
     return this.store.size;
   }
 }
-
-// ─── AggregateRateError ───────────────────────────────────────────────────────
 
 /**
  * Thrown when every provider in the registry fails for a given request.
