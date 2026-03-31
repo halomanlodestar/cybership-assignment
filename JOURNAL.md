@@ -156,3 +156,7 @@ Just types won't work in many of these APIs because providers like UPS have stro
 Gonna use Zod for that, it's a great library for schema validation and it has great TypeScript support, so we can define our schemas and get type inference for free.
 
 Would've used a better auto API Client generator like Orlav but UPS doesn't provide an OpenAPI spec with validation requriements, so we have to do it manually with Zod.
+
+## Errors are necessary! But not to much
+
+Even though having custom errors for custom flows are really important, but the last thing I want to do is end up with a situation where I have to catch a `UPSRateLimitError` and a `FedExRateLimitError` separately, so I will have a base `ShippingProviderError` that all other errors will extend from, so that the caller can catch them all in one place if they want to.

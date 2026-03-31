@@ -30,7 +30,7 @@ const config = parseConfig();
 
 export const env = {
   providers: {
-    UPS: {
+    ups: {
       clientId: config.UPS_CLIENT_ID,
       clientSecret: config.UPS_CLIENT_SECRET,
       shipperNumber: config.UPS_SHIPPER_NUMBER,
