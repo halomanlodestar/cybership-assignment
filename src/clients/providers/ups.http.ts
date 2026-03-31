@@ -27,14 +27,18 @@ export class UPSHttpClient {
   constructor(
     private readonly auth: OAuthClient,
     baseURL: string,
+    /** Optional pre-built instance — used by tests to inject a MockAdapter. */
+    instance?: AxiosInstance,
   ) {
-    this.axios = axios.create({
-      baseURL,
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-    });
+    this.axios =
+      instance ??
+      axios.create({
+        baseURL,
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+      });
   }
 
   async post<TResponse>(path: string, body: unknown): Promise<TResponse> {

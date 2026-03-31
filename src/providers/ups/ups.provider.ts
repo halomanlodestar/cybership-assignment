@@ -13,8 +13,13 @@ const RATE_PATH = "/rating/v2403/Rate";
 export class UPSShippingProvider implements RateCapable {
   private readonly http: UPSHttpClient;
 
-  constructor(auth: OAuthClient, baseUrl: string) {
-    this.http = new UPSHttpClient(auth, baseUrl);
+  constructor(
+    auth: OAuthClient,
+    baseUrl: string,
+    /** Optional pre-built HTTP client — used by tests to inject a stubbed client. */
+    http?: UPSHttpClient,
+  ) {
+    this.http = http ?? new UPSHttpClient(auth, baseUrl);
   }
 
   async getRate(request: RateRequest): Promise<RateQuote[]> {

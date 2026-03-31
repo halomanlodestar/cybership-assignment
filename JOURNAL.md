@@ -179,3 +179,13 @@ Everything that goes out of the system and everything that comes into the system
 But anything that goes between internal modules doesn't have to be validated, because we can guarantee that it's correct by design, and if it's not, then it's a bug that should be fixed, rather than an error that should be handled.
 
 ## Testing
+
+Some people do it, most people don't, maybe one of the reason they don't like testing is because they try to jump directly into TDD, which is a great practice, but it can be really hard to get right, especially for complex systems, and it can lead to a lot of frustration and burnout if you don't have the right mindset and experience with it.
+
+And the biggest blunder, writing all tests in one file.
+
+For this assignment, I will write tests after the implementation, but I will try to follow some of the principles of TDD, like writing tests that are focused on the behavior of the system rather than the implementation details, and trying to write tests that are easy to understand and maintain.
+
+For Tests I wanted to use Bun's built in testing framework, but most people don't use Bun, so instead I'll be using Vitest, which is a great testing framework that has a lot of features and is very easy to use, and it has great TypeScript support, so we can write our tests in TypeScript and get type inference for free.
+
+Switching from vitest to bun test is just replacement of literally `vi` with `bun`. But i'll stick with vitest because it's more mature.

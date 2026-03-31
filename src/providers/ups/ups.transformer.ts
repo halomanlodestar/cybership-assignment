@@ -106,12 +106,13 @@ export function fromUPSRateResponse(response: UPSRateResponse): RateQuote[] {
 }
 
 function toRateQuote(shipment: UPSRatedShipment): RateQuote {
+  // Negotiated charges are better, but they are't usually available, their existence depends on zone, origin, destination or even shipment size
   const negotiated = shipment.NegotiatedRateCharges;
   const totalCharge = negotiated?.TotalCharge ?? shipment.TotalCharges;
 
   const itemizedCharges = (
     negotiated?.ItemizedCharges ??
-    shipment.ItemizedCharges ??
+    shipment.ItemizedCharges ?? // It is very unlikely that absent, but they may be absent if Rate API v2403 is used, so this is just for backwards compatibility with the older API version
     []
   ).map((charge) => ({
     code: charge.Code,
