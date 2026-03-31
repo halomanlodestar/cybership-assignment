@@ -5,7 +5,6 @@ import { AuthError } from "../errors/shipping";
 
 interface TokenCache {
   accessToken: string;
-  /** Absolute expiry timestamp in ms (Date.now() scale) */
   expiresAt: number;
 }
 
