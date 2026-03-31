@@ -8,7 +8,7 @@
  *
  */
 
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import axios from "axios";
 import MockAdapter from "axios-mock-adapter";
 import { OAuthClient } from "../clients/auth/oauth";
@@ -91,5 +91,26 @@ describe("OAuthClient", () => {
     const client = buildClient();
 
     await expect(client.getToken()).rejects.toBeInstanceOf(AuthError);
+  });
+
+  it("re-acquires the token once it enters the 30s expiry buffer", async () => {
+    vi.useFakeTimers();
+
+    let callCount = 0;
+    mock.onPost(AUTH_URL).reply(() => {
+      callCount++;
+      return [200, { ...tokenResponse, expires_in: 60 }];
+    });
+
+    const client = buildClient();
+    await client.getToken();
+    expect(callCount).toBe(1);
+
+    vi.advanceTimersByTime(31_000);
+
+    await client.getToken();
+    expect(callCount).toBe(2);
+
+    vi.useRealTimers();
   });
 });

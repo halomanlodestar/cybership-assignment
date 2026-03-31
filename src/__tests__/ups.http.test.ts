@@ -126,4 +126,13 @@ describe("UPSHttpClient", () => {
       NetworkError,
     );
   });
+
+  it("throws NetworkError on request timeout", async () => {
+    mock.onPost(RATE_PATH).timeout();
+
+    const client = new UPSHttpClient(buildAuthStub(), BASE_URL, axiosInstance);
+    await expect(client.post(RATE_PATH, {})).rejects.toBeInstanceOf(
+      NetworkError,
+    );
+  });
 });

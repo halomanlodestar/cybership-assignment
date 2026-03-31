@@ -116,4 +116,26 @@ describe("fromUPSRateResponse()", () => {
       currency: "USD",
     });
   });
+  it("returns one RateQuote per RatedShipment when multiple services are returned", () => {
+    const multiServiceResponse: typeof upsRateResponse = {
+      RateResponse: {
+        ...upsRateResponse.RateResponse,
+        RatedShipment: [
+          ...upsRateResponse.RateResponse.RatedShipment,
+          {
+            ...upsRateResponse.RateResponse.RatedShipment[0]!,
+            Service: { Code: "02", Description: "UPS 2nd Day Air" },
+            TotalCharges: { CurrencyCode: "USD", MonetaryValue: "24.99" },
+          },
+        ],
+      },
+    };
+
+    const quotes = fromUPSRateResponse(multiServiceResponse);
+
+    expect(quotes).toHaveLength(2);
+    expect(quotes[0]?.serviceCode).toBe("03");
+    expect(quotes[1]?.serviceCode).toBe("02");
+    expect(quotes[1]?.totalCharge.amount).toBe("24.99");
+  });
 });
