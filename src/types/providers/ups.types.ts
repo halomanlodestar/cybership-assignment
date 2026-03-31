@@ -190,57 +190,148 @@ export const UPSRateRequestSchema = z.object({
 // ─── Rate Response ────────────────────────────────────────────────────────────
 
 const UPSBillingWeightSchema = z.object({
-  UnitOfMeasurement: UPSUnitOfMeasurementSchema,
-  Weight: z.string(),
+  UnitOfMeasurement: z.object({
+    /** "LBS" or "KGS" */
+    Code: z.string().length(3),
+    Description: z.string().min(1).max(35),
+  }),
+  /** 1–5 chars */
+  Weight: z.string().min(1).max(5),
+});
+
+/** Alert or RatedShipmentAlert entry — code 1–10 chars, description 1–150 chars */
+const UPSAlertSchema = z.object({
+  Code: z.string().min(1).max(10),
+  Description: z.string().min(1).max(150),
 });
 
 const UPSItemizedChargeSchema = z.object({
-  Code: z.string(),
-  CurrencyCode: z.string(),
-  MonetaryValue: z.string(),
-  SubType: z.string().optional(),
+  /** 3-char identification code */
+  Code: z.string().min(1).max(3),
+  Description: z.string().min(1).max(50).optional(),
+  /** ISO 4217 currency code — 3 chars */
+  CurrencyCode: z.string().length(3),
+  MonetaryValue: z.string().min(1).max(19),
+  SubType: z.string().min(1).max(50).optional(),
+});
+
+const UPSRateModifierSchema = z.object({
+  /** e.g. "ORM" */
+  ModifierType: z.string().min(1).max(3),
+  /** e.g. "Origin Modifier" */
+  ModifierDesc: z.string().min(1).max(50),
+  /** Positive or negative amount string e.g. "-1.00" */
+  Amount: z.string().min(1).max(16),
+});
+
+const UPSNegotiatedChargesSchema = z.object({
+  RateModifier: z.array(UPSRateModifierSchema).optional(),
+  ItemizedCharges: z.array(UPSItemizedChargeSchema).optional(),
 });
 
 const UPSRatedPackageSchema = z.object({
-  BaseServiceCharge: UPSMonetaryValueSchema,
-  BillingWeight: UPSBillingWeightSchema,
+  /** Only returned when subversion >= 1701 */
+  BaseServiceCharge: UPSMonetaryValueSchema.optional(),
+  TransportationCharges: UPSMonetaryValueSchema.optional(),
+  ServiceOptionsCharges: UPSMonetaryValueSchema.optional(),
+  TotalCharges: UPSMonetaryValueSchema.optional(),
+  Weight: z.string().optional(),
+  BillingWeight: UPSBillingWeightSchema.optional(),
+  /** Only returned when subversion >= 1607 */
   ItemizedCharges: z.array(UPSItemizedChargeSchema).optional(),
-  ServiceOptionsCharges: UPSMonetaryValueSchema,
-  TotalCharges: UPSMonetaryValueSchema,
-  TransportationCharges: UPSMonetaryValueSchema,
-  Weight: z.string(),
+  /** Only returned when subversion >= 1607 and negotiated rates apply */
+  NegotiatedCharges: UPSNegotiatedChargesSchema.optional(),
+  /** Only returned if SimpleRate was present in the request */
+  SimpleRate: z
+    .object({
+      /**
+       * - "XS" = Extra Small
+       * - "S"  = Small
+       * - "M"  = Medium
+       * - "L"  = Large
+       * - "XL" = Extra Large
+       */
+      Code: z.enum(["XS", "S", "M", "L", "XL"]),
+    })
+    .optional(),
+  /** Applies only if SubVersion >= 2205 */
+  RateModifier: z.array(UPSRateModifierSchema).optional(),
 });
 
-const UPSAlertSchema = z.object({
-  Code: z.string(),
-  Description: z.string(),
+const UPSNegotiatedRateChargesSchema = z.object({
+  BaseServiceCharge: z.array(UPSMonetaryValueSchema).optional(),
+  RateModifier: z.array(UPSRateModifierSchema).optional(),
+  ItemizedCharges: z.array(UPSItemizedChargeSchema).optional(),
+  TaxCharges: z
+    .array(z.object({ Type: z.string(), MonetaryValue: z.string() }))
+    .optional(),
+  TotalCharge: UPSMonetaryValueSchema,
+  TotalChargesWithTaxes: UPSMonetaryValueSchema.optional(),
 });
 
 export const UPSRatedShipmentSchema = z.object({
-  BaseServiceCharge: UPSMonetaryValueSchema,
-  BillingWeight: UPSBillingWeightSchema,
-  RatedPackage: UPSRatedPackageSchema,
+  Service: z.object({
+    /** 1–3 char UPS service code */
+    Code: z.string().min(1).max(3),
+    Description: z.string().min(1).max(35).optional(),
+  }),
+  /**
+   * Rate chart type.
+   * US 48 / AK / HI: "1" = Daily, "3" = Standard List, "4" = Retail
+   * Other origins:   "1" = Rates, "5" = Regional, "6" = General List
+   */
+  RateChart: z.string().length(1).optional(),
+  /** Only returned when subversion >= 2409 */
+  Zone: z.string().min(1).max(4).optional(),
   RatedShipmentAlert: z.array(UPSAlertSchema).optional(),
-  Service: UPSServiceSchema,
-  ServiceOptionsCharges: UPSMonetaryValueSchema,
-  TotalCharges: UPSMonetaryValueSchema,
+  /**
+   * Only returned when RatingMethodRequestedIndicator is present.
+   * "01" = Shipment level, "02" = Package level
+   */
+  BillableWeightCalculationMethod: z.string().length(2).optional(),
+  /** "01" = Shipment level, "02" = Package level */
+  RatingMethod: z.string().length(2).optional(),
+  BillingWeight: UPSBillingWeightSchema,
   TransportationCharges: UPSMonetaryValueSchema,
+  /** Only returned when subversion >= 1701 */
+  BaseServiceCharge: UPSMonetaryValueSchema.optional(),
+  /** Only returned when subversion >= 1601 */
+  ItemizedCharges: z.array(UPSItemizedChargeSchema).optional(),
+  ServiceOptionsCharges: UPSMonetaryValueSchema,
+  /** Only returned when TaxInformationIndicator is present and negotiated rates don't apply */
+  TaxCharges: z
+    .array(
+      z.object({
+        Type: z.string().min(1).max(9),
+        MonetaryValue: z.string().min(1).max(19),
+      }),
+    )
+    .optional(),
+  TotalCharges: UPSMonetaryValueSchema,
+  TotalChargesWithTaxes: UPSMonetaryValueSchema.optional(),
+  /** Only returned when negotiated rates apply */
+  NegotiatedRateCharges: UPSNegotiatedRateChargesSchema.optional(),
+  /** Array — one entry per package. >= v2403 always an array. */
+  RatedPackage: z.array(UPSRatedPackageSchema),
 });
 
 export const UPSRateResponseSchema = z.object({
   RateResponse: z.object({
-    RatedShipment: UPSRatedShipmentSchema,
     Response: z.object({
-      Alert: z.array(UPSAlertSchema).optional(),
       ResponseStatus: z.object({
         /** "1" = Success */
-        Code: z.string(),
-        Description: z.string(),
+        Code: z.string().length(1),
+        /** "Success" for a valid request */
+        Description: z.string().min(1).max(35),
       }),
+      /** Zero or more warnings. >= v2403 always an array. */
+      Alert: z.array(UPSAlertSchema).optional(),
       TransactionReference: z
-        .object({ CustomerContext: z.string() })
+        .object({ CustomerContext: z.string().min(1).max(512) })
         .optional(),
     }),
+    /** One or more rated shipments. >= v2409 always an array. */
+    RatedShipment: z.array(UPSRatedShipmentSchema),
   }),
 });
 
