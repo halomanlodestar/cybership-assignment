@@ -7,9 +7,14 @@
     "start": "bun run ./src/index.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "axios-mock-adapter": "^2.1.0"
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "axios": "^1.14.0",
+    "zod": "^4.3.6"
   }
 }

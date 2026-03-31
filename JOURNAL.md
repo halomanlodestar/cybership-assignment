@@ -126,7 +126,7 @@ Approach 2 is more type-safe and extensible, but it requires the caller to know 
 
 ## I chose Approach 2 because it is more type-safe and extensible, and I am willing to push the complexity to the factory/registry layer to achieve that.
 
-A thought just struck my mind, "how will this service be used?", how will this interact with THE ACTUAL USER, not the developer. Which is mostly like a scenerio like "Here are 5 different providers, and here are their rates, which one do you want to use?", this is a really important question I'd say, I should've probably asked `YOU` but I took my best guess at it. So now I have to design the system in a way that it can accommodate this kind of interaction.
+A thought just struck my mind, "how will this service be used?", how will this interact with `THE ACTUAL USER`, not the developer. Which is mostly like a scenerio like "Here are 5 different providers, and here are their rates, which one do you want to use?", this is a really important question I'd say, I should've probably asked `YOU, Mr. Kelly` but I took my best guess at it. So now I have to design the system in a way that it can accommodate this kind of interaction.
 Few ways to do that:
 
 1. We can have separate provider instances for each feature:
