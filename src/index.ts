@@ -18,8 +18,8 @@ function main() {
 
   const provider = new UPSShippingProvider(authClient, baseURL);
 
-  provider.getRate({
-    accountNumber: "",
+  provider.getRates({
+    accountNumber: "12345",
     package: {
       dimensions: {
         height: 10,

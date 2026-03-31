@@ -60,7 +60,7 @@ describe("UPSShippingProvider (end-to-end)", () => {
     const { provider, rateMock } = buildProvider();
     rateMock.onPost(RATE_PATH).reply(200, upsRateResponse);
 
-    const quotes = await provider.getRate(validRateRequest);
+    const quotes = await provider.getRates(validRateRequest);
 
     expect(quotes).toHaveLength(1);
     expect(quotes[0]).toMatchObject({
@@ -84,7 +84,7 @@ describe("UPSShippingProvider (end-to-end)", () => {
       accountNumber: "", // empty — fails validation
     };
 
-    const err = await provider.getRate(badRequest).catch((e: unknown) => e);
+    const err = await provider.getRates(badRequest).catch((e: unknown) => e);
 
     expect(err).toBeInstanceOf(ValidationError);
     expect(httpCalled).toBe(false);
@@ -95,7 +95,7 @@ describe("UPSShippingProvider (end-to-end)", () => {
     rateMock.onPost(RATE_PATH).reply(200, { unexpected: true });
 
     const err = await provider
-      .getRate(validRateRequest)
+      .getRates(validRateRequest)
       .catch((e: unknown) => e);
 
     expect(err).toBeInstanceOf(ProviderError);
@@ -113,7 +113,7 @@ describe("UPSShippingProvider (end-to-end)", () => {
     rateMock.onPost(RATE_PATH).networkError();
 
     const err = await provider
-      .getRate(validRateRequest)
+      .getRates(validRateRequest)
       .catch((e: unknown) => e);
 
     expect(err).toBeInstanceOf(NetworkError);
@@ -124,7 +124,7 @@ describe("UPSShippingProvider (end-to-end)", () => {
     rateMock.onPost(RATE_PATH).reply(429, upsErrorBody);
 
     const err = await provider
-      .getRate(validRateRequest)
+      .getRates(validRateRequest)
       .catch((e: unknown) => e);
 
     expect(err).toBeInstanceOf(RateLimitError);
@@ -135,7 +135,7 @@ describe("UPSShippingProvider (end-to-end)", () => {
     rateMock.onPost(RATE_PATH).reply(400, upsErrorBody);
 
     const err = await provider
-      .getRate(validRateRequest)
+      .getRates(validRateRequest)
       .catch((e: unknown) => e);
 
     expect(err).toBeInstanceOf(ProviderError);

@@ -7,5 +7,5 @@ import type { RateRequest, RateQuote } from "../types/domain";
  * Usage: `provider.getRate(request)`
  */
 export interface RateCapable {
-  getRate(request: RateRequest): Promise<RateQuote[]>;
+  getRates(request: RateRequest): Promise<RateQuote[]>;
 }

@@ -22,7 +22,7 @@ export class UPSShippingProvider implements RateCapable {
     this.http = http ?? new UPSHttpClient(auth, baseUrl);
   }
 
-  async getRate(request: RateRequest): Promise<RateQuote[]> {
+  async getRates(request: RateRequest): Promise<RateQuote[]> {
     const validatedRequest = validateRateRequest(request, "UPS");
 
     const body = toUPSRateRequest(validatedRequest);

@@ -124,7 +124,9 @@ const fedExRate = fedExRatingProvider.ratePackage(somePackageDetails); // this o
 
 Approach 2 is more type-safe and extensible, but it requires the caller to know which features they need upfront. This can be mitigated by using a factory or registry pattern to abstract away the instantiation of the providers.
 
-## I chose Approach 2 because it is more type-safe and extensible, and I am willing to push the complexity to the factory/registry layer to achieve that.
+## I chose Approach 2
+
+Because it is more type-safe and extensible, and I am willing to push the complexity to the factory/registry layer to achieve that.
 
 A thought just struck my mind, "how will this service be used?", how will this interact with `THE ACTUAL USER`, not the developer. Which is mostly like a scenerio like "Here are 5 different providers, and here are their rates, which one do you want to use?", this is a really important question I'd say, I should've probably asked `YOU, Mr. Kelly` but I took my best guess at it. So now I have to design the system in a way that it can accommodate this kind of interaction.
 Few ways to do that:
@@ -149,7 +151,7 @@ Now the second approach is more flexible and allows for better separation of con
 
 Whereas, the second approach is better for more dynamic use cases where the features needed might not be known upfront, but it requires a more complex implementation and can lead to runtime errors if not used carefully.
 
-# Validation
+## Validation
 
 Just types won't work in many of these APIs because providers like UPS have strong contraint on string lengths, so we'll have to properly validate each request so that we don't end up with a runtime error from the provider.
 
@@ -157,7 +159,7 @@ Gonna use Zod for that, it's a great library for schema validation and it has gr
 
 Would've used a better auto API Client generator like Orlav but UPS doesn't provide an OpenAPI spec with validation requriements, so we have to do it manually with Zod.
 
-## Errors are necessary! But not to much
+## Errors are necessary! But lets not over do it
 
 Even though having custom errors for custom flows are really important, but the last thing I want to do is end up with a situation where I have to catch a `UPSRateLimitError` and a `FedExRateLimitError` separately, so I will have a base `ShippingProviderError` that all other errors will extend from, so that the caller can catch them all in one place if they want to.
 
