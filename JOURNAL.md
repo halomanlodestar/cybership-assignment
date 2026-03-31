@@ -160,3 +160,13 @@ Would've used a better auto API Client generator like Orlav but UPS doesn't prov
 ## Errors are necessary! But not to much
 
 Even though having custom errors for custom flows are really important, but the last thing I want to do is end up with a situation where I have to catch a `UPSRateLimitError` and a `FedExRateLimitError` separately, so I will have a base `ShippingProviderError` that all other errors will extend from, so that the caller can catch them all in one place if they want to.
+
+## Point of Communication
+
+To communicate with providers, it's better to have a single point of communication with each provider, so that we can handle things like authentication, rate limiting, retries, etc. in one place.
+
+Back at Aquanode, we had this similar situation where we had to communicate with 9+ different GPU providers, each provider came with a set of problems exclusive to it. So handle that, we decided to remove all the provide exclusive communication logic from the Provider service, and instead created a central microservice which we called "Mjolnir", acted as a SPOC for all providers, handling all authentication, retries, rate limiting, etc and was effectively a proxy for us. Provider service just called Mjolnir and did whatever deeds were left for it to do, like transforming the request and response and handling more of business logic, but all the provider specific communication logic was handled by Mjolnir.
+
+Making a SPOC microservice is out of scope for this assignment, but we can discuss this in future if I get to work with you.
+
+For now, we'll just create a single HTTP Client for UPS that will handle all communication with UPS, and we can create similar clients for other providers in the future. Or we can try to create a generic HTTP client that can handle communication with any provider, but that might be overkill for now, and we can always refactor later if we need to.
