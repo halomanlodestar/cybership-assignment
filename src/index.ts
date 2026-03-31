@@ -4,7 +4,7 @@ import { UPSShippingProvider } from "./providers/ups.provider";
 /** @format */
 
 import "./config/env";
-import { OAuthClient } from "./clients/oauth";
+import { OAuthClient } from "./clients/auth/oauth";
 import { env } from "./config/env";
 import { ShipmentProviders } from "./types/providers";
 

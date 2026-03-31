@@ -1,8 +1,8 @@
 /** @format */
 
 import type { RateCapable } from "../capabilites/rate";
-import type { OAuthClient } from "../clients/oauth";
-import { UPSHttpClient } from "../clients/ups.http";
+import type { OAuthClient } from "../clients/auth/oauth";
+import { UPSHttpClient } from "../clients/providers/ups.http";
 import type { RateRequest, RateQuote } from "../types/domain";
 import { UPSRateResponseSchema } from "../types/providers/ups.types";
 import { ProviderError } from "../errors/shipping";

@@ -1,13 +1,13 @@
 /** @format */
 
 import axios, { type AxiosInstance } from "axios";
-import { UPSErrorResponseSchema } from "../types/providers/ups.types";
+import { UPSErrorResponseSchema } from "../../types/providers/ups.types";
 import {
   NetworkError,
   ProviderError,
   RateLimitError,
-} from "../errors/shipping";
-import type { OAuthClient } from "./oauth";
+} from "../../errors/shipping";
+import type { OAuthClient } from "../auth/oauth";
 
 const PROVIDER = "UPS";
 
