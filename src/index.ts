@@ -16,7 +16,9 @@ function main() {
     provider: ShipmentProviders.UPS,
   });
 
-  const provider = new UPSShippingProvider(authClient);
+  const baseURL = env.providers.ups.baseUrl;
+
+  const provider = new UPSShippingProvider(authClient, baseURL);
 
   provider.getRate({
     accountNumber: "",
