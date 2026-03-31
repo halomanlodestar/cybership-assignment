@@ -148,3 +148,11 @@ const rates = registry.provider("ups").get("rating", somePackageDetails);
 Now the second approach is more flexible and allows for better separation of concerns, but it also adds complexity to the implementation. The first approach is simpler, but it requires the caller to manage multiple provider instances. It's better for more manual control and less dynamic use cases, significantly improving DX.
 
 Whereas, the second approach is better for more dynamic use cases where the features needed might not be known upfront, but it requires a more complex implementation and can lead to runtime errors if not used carefully.
+
+# Validation
+
+Just types won't work in many of these APIs because providers like UPS have strong contraint on string lengths, so we'll have to properly validate each request so that we don't end up with a runtime error from the provider.
+
+Gonna use Zod for that, it's a great library for schema validation and it has great TypeScript support, so we can define our schemas and get type inference for free.
+
+Would've used a better auto API Client generator like Orlav but UPS doesn't provide an OpenAPI spec with validation requriements, so we have to do it manually with Zod.
