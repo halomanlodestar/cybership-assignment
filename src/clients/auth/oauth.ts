@@ -1,14 +1,14 @@
 /** @format */
 
 import axios from "axios";
-import { AuthError } from "../errors/shipping";
+import { AuthError } from "../../errors/shipping";
 
 interface TokenCache {
   accessToken: string;
   expiresAt: number;
 }
 
-type OAuthApiReponse = {
+type OAuthApiResponse = {
   access_token: string;
   expires_in: number;
   token_type: string;
@@ -71,7 +71,7 @@ export class OAuthClient {
     );
 
     try {
-      const response = await axios.post<OAuthApiReponse>(
+      const response = await axios.post<OAuthApiResponse>(
         authUrl,
         new URLSearchParams({ grant_type: "client_credentials" }),
         {
