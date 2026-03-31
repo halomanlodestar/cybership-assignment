@@ -170,3 +170,12 @@ Back at Aquanode, we had this similar situation where we had to communicate with
 Making a SPOC microservice is out of scope for this assignment, but we can discuss this in future if I get to work with you.
 
 For now, we'll just create a single HTTP Client for UPS that will handle all communication with UPS, and we can create similar clients for other providers in the future. Or we can try to create a generic HTTP client that can handle communication with any provider, but that might be overkill for now, and we can always refactor later if we need to.
+
+## Validation - 2
+
+There is one key norm I follow for validation.
+Everything that goes out of the system and everything that comes into the system should be validated.
+
+But anything that goes between internal modules doesn't have to be validated, because we can guarantee that it's correct by design, and if it's not, then it's a bug that should be fixed, rather than an error that should be handled.
+
+## Testing
