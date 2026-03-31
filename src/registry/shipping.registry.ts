@@ -6,9 +6,9 @@ import type { TrackingCapable } from "../capabilites/tracking";
 import type { RateRequest, RateQuote } from "../types/domain";
 
 /**
- * THIS IS AN EXPERIMENTAL FILE FOR PROTOTYPING THE REGISTRY PATTERN.
- * THERE ARE NO TESTS WRITTEN TO IT. THIS IS JUST A REPRESENTATION OF HOW THE REGISTRY MIGHT WORK IN PRACTICE.
- * WHAT COULD HAVE BEEN DONE
+ * ! THIS IS AN EXPERIMENTAL FILE FOR PROTOTYPING THE REGISTRY PATTERN.
+ * ! THERE ARE NO TESTS WRITTEN TO IT. THIS IS JUST A REPRESENTATION OF HOW THE REGISTRY MIGHT WORK IN PRACTICE.
+ * ! WHAT COULD HAVE BEEN DONE
  *
  * Single source of truth that maps capability name strings to their interfaces.
  * Adding a new capability (e.g. "addressValidation") means adding one entry here
