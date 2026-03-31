@@ -18,8 +18,18 @@ import MockAdapter from "axios-mock-adapter";
 import { OAuthClient } from "../clients/auth/oauth";
 import { UPSHttpClient } from "../clients/providers/ups.http";
 import { UPSShippingProvider } from "../providers/ups/ups.provider";
-import { ProviderError, ValidationError } from "../errors/shipping";
-import { validRateRequest, tokenResponse, upsRateResponse } from "./fixtures";
+import {
+  NetworkError,
+  ProviderError,
+  RateLimitError,
+  ValidationError,
+} from "../errors/shipping";
+import {
+  validRateRequest,
+  tokenResponse,
+  upsRateResponse,
+  upsErrorBody,
+} from "./fixtures";
 
 const AUTH_URL = "https://onlinetools.ups.com/security/v1/oauth/token";
 const BASE_URL = "https://onlinetools.ups.com";
@@ -91,5 +101,44 @@ describe("UPSShippingProvider (end-to-end)", () => {
     expect(err).toBeInstanceOf(ProviderError);
     const details = (err as ProviderError).details;
     expect(details.some((d) => d.code === "SCHEMA_MISMATCH")).toBe(true);
+  });
+
+  // --- Dependency error propagation ---
+  // These tests verify the provider does not swallow or rewrap errors that
+  // originate in the HTTP layer. Unit tests prove the HTTP client throws the
+  // right types; these tests prove getRate() surfaces them unchanged.
+
+  it("propagates NetworkError when UPS is unreachable", async () => {
+    const { provider, rateMock } = buildProvider();
+    rateMock.onPost(RATE_PATH).networkError();
+
+    const err = await provider
+      .getRate(validRateRequest)
+      .catch((e: unknown) => e);
+
+    expect(err).toBeInstanceOf(NetworkError);
+  });
+
+  it("propagates RateLimitError when UPS returns 429", async () => {
+    const { provider, rateMock } = buildProvider();
+    rateMock.onPost(RATE_PATH).reply(429, upsErrorBody);
+
+    const err = await provider
+      .getRate(validRateRequest)
+      .catch((e: unknown) => e);
+
+    expect(err).toBeInstanceOf(RateLimitError);
+  });
+
+  it("propagates ProviderError when UPS returns a 4xx error response", async () => {
+    const { provider, rateMock } = buildProvider();
+    rateMock.onPost(RATE_PATH).reply(400, upsErrorBody);
+
+    const err = await provider
+      .getRate(validRateRequest)
+      .catch((e: unknown) => e);
+
+    expect(err).toBeInstanceOf(ProviderError);
+    expect((err as ProviderError).httpStatus).toBe(400);
   });
 });
