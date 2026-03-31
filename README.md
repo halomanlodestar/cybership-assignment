@@ -137,7 +137,7 @@ Bun's native test runner is faster, but the switch to Vitest is a one-line impor
 
 **Retry and backoff policy.** The current 401 retry is baked into `UPSHttpClient`. There's no general retry for 5xx responses, no exponential backoff, and no configurable timeout. A carrier-agnostic retry policy with jitter would make the HTTP layer more resilient without duplicating logic per carrier.
 
-**Label and tracking capabilities.** The interfaces (`LabelCapable`, `TrackingCapable`) and the folder structure are already in place. UPS's label API uses the same OAuth flow and a similar request/response shape, it's a matter of building the transformer and validator pair.
+**Registry pattern for providers.** Right now, the `main()` function manually instantiates `UPSShippingProvider`. In a real system, I'd implement a `ShippingRegistry` that allows dynamic registration of providers and capabilities. This would enable features like feature flags (e.g., "enable FedEx rates in production") and make it easier to swap out providers without changing application code.
 
 **OpenTelemetry spans.** Each `getRate()` call fans out through multiple I/O hops (token check, HTTP call, response parse). Trace context threaded through those hops would make latency diagnosis significantly easier in production.
 

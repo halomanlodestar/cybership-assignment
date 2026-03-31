@@ -191,3 +191,8 @@ For this assignment, I will write tests after the implementation, but I will try
 For Tests I wanted to use Bun's built in testing framework, but most people don't use Bun, so instead I'll be using Vitest, which is a great testing framework that has a lot of features and is very easy to use, and it has great TypeScript support, so we can write our tests in TypeScript and get type inference for free.
 
 Switching from vitest to bun test is just replacement of literally `vi` with `bun`. But i'll stick with vitest because it's more mature.
+
+## Base Requirements Compelete
+
+After this, I spent a good chunk of my time trying to implement the registry pattern, but I realized that it's not really necessary for the base requirements, and it adds a lot of complexity to the implementation, so I decided to just go with the first approach for now,
+since registry approach will take wayyy more time. For experimental registry implementation, refer to `experimental-registry-mode.ts` file.

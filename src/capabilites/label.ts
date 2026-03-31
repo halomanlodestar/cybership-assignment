@@ -1,9 +1,11 @@
 /** @format */
 
 /**
- * Stub — implementing this interface signals a provider supports label creation.
- * Full implementation to be added when a carrier's label API is integrated.
+ * Implemented by any provider that supports label creation.
+ * The `_labelCapable` brand prevents empty-interface false positives — a class
+ * must explicitly declare this property to satisfy the interface.
  */
 export interface LabelCapable {
+  readonly _labelCapable: true;
   // createLabel(request: LabelRequest): Promise<Label>;
 }

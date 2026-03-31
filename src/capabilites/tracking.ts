@@ -1,9 +1,11 @@
 /** @format */
 
 /**
- * Stub — implementing this interface signals a provider supports package tracking.
- * Full implementation to be added when a carrier's tracking API is integrated.
+ * Implemented by any provider that supports package tracking.
+ * The `_trackingCapable` brand prevents empty-interface false positives — a class
+ * must explicitly declare this property to satisfy the interface.
  */
 export interface TrackingCapable {
+  readonly _trackingCapable: true;
   // trackPackage(trackingNumber: string): Promise<TrackingInfo>;
 }

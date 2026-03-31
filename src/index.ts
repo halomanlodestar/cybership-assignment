@@ -5,6 +5,7 @@ import "./config/env";
 import { OAuthClient } from "./clients/auth/oauth";
 import { env } from "./config/env";
 import { ShipmentProviders } from "./types/providers";
+import type { RateRequest } from "./types/domain";
 
 function main() {
   const authClient = new OAuthClient({
@@ -18,7 +19,7 @@ function main() {
 
   const provider = new UPSShippingProvider(authClient, baseURL);
 
-  provider.getRates({
+  const data: RateRequest = {
     accountNumber: "12345",
     package: {
       dimensions: {
@@ -56,7 +57,9 @@ function main() {
       postalCode: "30301",
       stateProvinceCode: "GA",
     },
-  });
+  };
+
+  provider.getRates(data);
 }
 
 main();

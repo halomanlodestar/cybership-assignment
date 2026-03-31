@@ -7,10 +7,13 @@ import type { RateRequest, RateQuote } from "../../types/domain";
 import { toUPSRateRequest, fromUPSRateResponse } from "./ups.transformer";
 import { validateRateRequest } from "../../validation/rate-request";
 import { validateUPSRateResponse } from "../../validation/ups-rate-response";
+import type { TrackingCapable } from "../../capabilites";
 
 const RATE_PATH = "/rating/v2403/Rate";
 
 export class UPSShippingProvider implements RateCapable {
+  readonly _rateCapable = true;
+
   private readonly http: UPSHttpClient;
 
   constructor(
