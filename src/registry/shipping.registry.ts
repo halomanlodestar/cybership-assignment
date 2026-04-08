@@ -1,8 +1,8 @@
 /** @format */
 
-import type { RateCapable } from "../capabilites/rate";
-import type { LabelCapable } from "../capabilites/label";
-import type { TrackingCapable } from "../capabilites/tracking";
+import type { RateCapable } from "../capabilities/rate";
+import type { LabelCapable } from "../capabilities/label";
+import type { TrackingCapable } from "../capabilities/tracking";
 import type { RateRequest, RateQuote } from "../types/domain";
 
 /**

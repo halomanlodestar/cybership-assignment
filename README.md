@@ -143,6 +143,8 @@ Bun's native test runner is faster, but the switch to Vitest is a one-line impor
 
 **Creating a Centralized Proxy Service.** In a real-world scenario with multiple carriers, I would likely create a separate microservice that acts as a single point of communication to various shipment providers. This "Shipping Proxy" would handle routing requests to the appropriate carrier-specific provider based on the request parameters, and it would also centralize logging, monitoring, authentication, and error handling for all shipping interactions. Basically a microservice version of the `UPSHttpClient`. Exactly why? Read more in the [JOURNAL.md](JOURNAL.md#point-of-communication).
 
+**Try /Shop endpoint if Service Code is absent.** When `serviceCode` is omitted, route to UPS's `/Shop` instead of `/Rate` to return quotes for all available services. The architecture is still capable of muli-quoute responses.
+
 ---
 
 ## Content Below is Out of Scope for This Assignment, But it's just a mean to communicate without getting on a call.

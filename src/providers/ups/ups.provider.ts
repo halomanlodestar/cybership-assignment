@@ -1,13 +1,12 @@
 /** @format */
 
-import type { RateCapable } from "../../capabilites/rate";
+import type { RateCapable } from "../../capabilities/rate";
 import type { OAuthClient } from "../../clients/auth/oauth";
 import { UPSHttpClient } from "../../clients/providers/ups.http";
 import type { RateRequest, RateQuote } from "../../types/domain";
 import { toUPSRateRequest, fromUPSRateResponse } from "./ups.transformer";
 import { validateRateRequest } from "../../validation/rate-request";
 import { validateUPSRateResponse } from "../../validation/ups-rate-response";
-import type { TrackingCapable } from "../../capabilites";
 
 const RATE_PATH = "/rating/v2403/Rate";
 
